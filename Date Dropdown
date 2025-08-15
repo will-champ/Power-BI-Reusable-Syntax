@@ -1,0 +1,23 @@
+// Creating a dropdown menu for MTD, QTD, and YTD.
+// Step 0: Create a date table (new table)
+  - Dates = 
+    CALENDAR(MIN([Date Col]), MAX[Date Col])
+
+// Step 1: Create a new table with your text options.
+  - Enter Data, new table as Date Slicer (or whatever is needed)
+  - Column name as "Slicer Option"
+  - Row 1: Month-to-Date
+  - Row 2: Quarter-to-Date
+  - Row 3: Year-to-Date
+
+// Step 2: Create a Selection measure:
+  - Selection = SELECTEDVALUE('Date Slicer'[Slicer Option])
+
+// Step 3: Create a Slicer Output measure:
+  Slicer Output = 
+  SWITCH(
+      TRUE(),
+      [Selection] = "Month-to-Date", TOTALMTD([Measure],Dates[Date]),
+      [Selection] = "Quarter-to-Date", TOTALQTD([Measure], Dates[Date]),
+      [Selection] = "Year-to-Date", TOTALYTD([Measure], Dates[Date])
+  )
